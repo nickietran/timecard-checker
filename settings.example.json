@@ -1,0 +1,16 @@
+{
+  "source_sheet": "TimePunches - Agency",
+  "ca_location_text": "-US-CA-",
+  "meal1_required_over_hours": 5,
+  "meal1_waivable_up_to_hours": 6,
+  "max_work_before_first_lunch_hours": 5,
+  "min_lunch_minutes": 30,
+  "meal2_required_over_hours": 10,
+  "meal2_waivable_up_to_hours": 12,
+  "min_break_minutes": 10,
+  "micro_punch_minutes": 5,
+  "short_segment_hours": 1,
+  "long_segment_hours": 10,
+  "new_shift_gap_hours": 3,
+  "weekly_amount_tolerance_minutes": 15
+}
