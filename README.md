@@ -2,7 +2,22 @@
 
 **Catch meal-period and punch mistakes in a weekly time-punch export — before payroll runs.**
 
-A weekly time-punch export is hundreds of rows of In/Out times. Somewhere in there are the rows that cost money: a lunch taken too late, a lunch that never happened, a shift that ran past 12 hours, a punch that was typed AM instead of PM. This tool screens the whole export, stitches punches into shifts, flags the rows that need a human look, and puts them in the order a reviewer should work through them — so a reviewer can start with the rows that need attention instead of reading every row.
+![How the checker works on the fictional sample: 19 rows are read, stitched into 16 shifts, given a priority, then filtered to the 5 High rows](docs/how-it-works.gif)
+
+*Animated walkthrough of one run on the fictional sample data. Rows, shifts, priorities and issues come from the checker's real output file.*
+
+### At a glance
+
+| | |
+|---|---|
+| **Users** | Payroll reviewers who check the weekly time-punch export before payroll runs |
+| **Problem** | Meal-period and punch mistakes hide in hundreds of rows, and a reviewer had to read every row |
+| **What I built** | A checker that stitches punches into shifts, applies California meal rules and punch checks, and gives every row a priority and a next step |
+| **Quality** | 59 automated tests on the Python version, including the edge cases that used to break the check |
+| **Scope decision** | It flags and explains; it never decides whether a premium is owed and never changes the original file |
+| **Companion tool** | [timecard-automation](https://github.com/nickietran/timecard-automation) turns timecards into client billing |
+
+A weekly time-punch export is hundreds of rows of In/Out times. Somewhere in there are the rows that cost money: a lunch taken too late, a lunch that never happened, a shift that ran past 12 hours, a punch that was typed AM instead of PM. This tool screens the whole export, stitches punches into shifts, flags the rows that need a human look, and gives each one a priority color and a filter — so a reviewer can start with the rows that need attention instead of reading every row.
 
 > **The full story:** [docs/CASE_STUDY.md](docs/CASE_STUDY.md) — problem, workflow, decisions, what I tested, limits, what I learned.
 >
@@ -49,7 +64,7 @@ The payroll team runs this check each week before payroll.
 
 ## My role
 
-I am a payroll coordinator, not a software engineer. I defined this tool the way I define a payroll check: by the rules and the workflow, then I tested it against cases I had already checked by hand.
+I work as an Accounting Associate at a staffing company, and I am not a software engineer by training. I defined this tool the way I define a payroll check: by the rules and the workflow, then I tested it against cases I had already checked by hand.
 
 What I owned:
 
@@ -116,6 +131,8 @@ python3 timecard_checker.py sample_timepunches.xlsx
 python3 timecard_checker.py sample_timepunches.csv --out checked.xlsx
 pytest
 ```
+
+![Terminal run: the checker reads the sample, prints rows per priority, saves the checked file, and all 59 tests pass](docs/demo.gif)
 
 Output for the fictional sample data:
 
@@ -212,7 +229,9 @@ timecard-checker/
 ├── settings.example.json    # All thresholds, with defaults
 ├── docs/
 │   ├── CASE_STUDY.md        # The full story: problem → decisions → testing
-│   └── issue-summary.png    # Issue Summary for the fictional sample
+│   ├── issue-summary.png    # Issue Summary for the fictional sample
+│   ├── how-it-works.gif     # Animated walkthrough of one run
+│   └── demo.gif             # Terminal run and test results
 ├── requirements.txt
 ├── .python-version
 └── LICENSE
@@ -235,8 +254,8 @@ Related project: [timecard-automation](https://github.com/nickietran/timecard-au
 ## What I learned
 
 - **Messy input was the hard part, not the CA rules.** The meal rules fit on an index card. The real work was the export: an AM/PM typo that made a shift look 24 hours long, a punch that landed after midnight, a blank Employee ID that glued two workers into one phantom shift, one bad cell that used to kill the whole run.
-- **A flag is only useful if the reviewer trusts it.** That is why the lunch columns are visible Excel formulas instead of hidden numbers, and why the original file is never changed. If a reviewer can click a cell and see the maths, they will act on the flag.
-- **Screening is a product decision, not a coding one.** The tool's job is to order the work — High first, then Medium, then Review — so the busiest morning of the week starts with the rows that cost money.
+- **A flag is only useful if the reviewer trusts it.** That is why the lunch columns are visible Excel formulas instead of hidden numbers, and why the original file is never changed. If a reviewer can click a cell and see the math, they will act on the flag.
+- **Screening is a product decision, not a coding one.** The tool's job is to set the order of the work — High first, then Medium, then Review — with a priority on every row, so the busiest morning of the week starts with the rows that cost money.
 
 **Next:** run the VBA and Python versions side by side on a larger export and record where they agree; add rest-break and multi-day overtime rules only after confirming them with the payroll team.
 

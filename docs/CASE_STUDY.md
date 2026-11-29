@@ -20,12 +20,12 @@ Checked by hand, this is slow, and the expensive rows are scattered through hund
 
 ## User & workflow
 
-**User:** a payroll coordinator who checks the weekly export before payroll runs. She is not a software engineer — she is the person who knows which rows cost money and what a reviewer needs to see to act on one.
+**User:** an Accounting Associate on the payroll team who checks the weekly export before payroll runs. She is not a software engineer — she is the person who knows which rows cost money and what a reviewer needs to see to act on one.
 
 **Workflow, before the tool:**
 
 1. The export arrives (`.xlsx` or `.csv`).
-2. She reads it row by row, doing the meal maths in her head: when did lunch start, how long was it, how long was the shift?
+2. She reads it row by row, doing the meal math in her head: when did lunch start, how long was it, how long was the shift?
 3. She flags the rows that look wrong, then confirms each one with the worker's manager.
 4. Payroll runs.
 
@@ -40,7 +40,7 @@ The tool slots into step 2 and 3. It does not replace step 3 — a flag is a que
 - **Priority order is the workflow.** High = a meal premium may be owed. Medium = a waiver or a long shift to confirm. Review = the data itself looks wrong. Info = context, no action. The reviewer starts at High and works down.
 - **Thresholds are settings, not hard-coded law.** 5h, 6h, 30 minutes, 10h, 12h, the 3-hour stitching gap, the 5-minute mis-tap, the 15-minute Amount tolerance — all in `settings.example.json`, so the payroll team can change a rule without touching code.
 - **VBA first, Python second.** The Excel macro is the version the team runs inside the workbook. The Python version does the same check from the command line and is the one with automated tests. Both are designed to give the same results on the sample data.
-- **Lunch columns are visible Excel formulas.** `Before lunch`, `During lunch`, and `Row Hours` are formulas a reviewer can click and audit — not hidden numbers. If a reviewer can see the maths, they will trust the flag.
+- **Lunch columns are visible Excel formulas.** `Before lunch`, `During lunch`, and `Row Hours` are formulas a reviewer can click and audit — not hidden numbers. If a reviewer can see the math, they will trust the flag.
 - **Screening, not judgement.** The tool never decides whether a premium is owed. It flags, explains, and suggests the next step. A person confirms with the manager.
 
 ## One hand-checked example
@@ -87,4 +87,4 @@ The VBA version was checked by hand on the sample data. It has no automated test
 
 - **Messy input was the hard part, not the CA rules.** The meal rules fit on an index card. The real work was the export: the AM/PM typo, the punch after midnight, the blank Employee ID, the one bad cell that used to kill the whole run. Every one of those became a test.
 - **A flag is only useful if the reviewer trusts it.** Visible formulas, the original file untouched, and a suggested action on every row — that is what turns a list of flags into a morning's work a reviewer will actually do.
-- **Screening is a product decision, not a coding one.** The tool's job is to order the work so the busiest morning of the week starts with the rows that cost money.
+- **Screening is a product decision, not a coding one.** The tool's job is to set the order of the work, with a priority on every row, so the busiest morning of the week starts with the rows that cost money.
