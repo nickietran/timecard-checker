@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+output/
+.venv/
+venv/
+*.pyc
+.DS_Store
+*.xlsm
+settings.json
+.env
+*- Checked.xlsx
+!sample_timepunches.xlsx
+!sample_timepunches.csv
+!sample_output/sample_timepunches - Checked.xlsx
